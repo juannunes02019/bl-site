@@ -1,0 +1,97 @@
+Use the chrome-devtools MCP to run a NON-DESTRUCTIVE site scan.
+
+TARGET
+- URL: http://localhost:3000/#/
+
+SCOPE & RULES
+- Read-only. Do not log in, click “Buy/Submit/Subscribe,” or post forms.
+- Same-origin only (skip external domains); crawl up to DEPTH=2 from the start URL.
+- Wait for network idle on each page (or 10s timeout).
+- Mobile + desktop: run once at 1280x800 and once at 390x844 (emulated iPhone).
+
+FOR EACH PAGE (start URL + discovered internal links up to depth 2):
+1) Navigation
+   - navigate(url), wait for network idle.
+   - capture: page_title, final_url, status_code.
+
+2) Screenshots
+   - full-page screenshot as: /artifacts/<slug>/desktop.png (desktop run)
+   - above-the-fold screenshot as: /artifacts/<slug>/mobile.png (mobile run)
+
+3) DOM & SEO
+   - export outer HTML to /artifacts/<slug>/dom.html.
+   - extract: <title>, meta description, canonical, robots meta, Open Graph/Twitter tags.
+   - headings outline (H1–H3, text content).
+   - links (internal vs external, unique, with anchor text). Return internal links for crawl.
+
+4) Performance snapshot
+   - start performance trace, reload once, stop trace.
+   - report: total load time, LCP (if available), CLS (if available), # long tasks > 50ms (top 5 by duration).
+   - save raw trace as /artifacts/<slug>/trace.json.
+
+5) Network & assets
+   - list all requests (method, URL, status, type, transferSize, initiator) as CSV:
+/artifacts/<slug>/network.csv
+   - highlight 404/5xx, JS/CSS over 300KB, images over 500KB, and any render-blocking CSS/JS.
+
+6) Console & errors
+   - list console messages (level, text, source) to /artifacts/<slug>/console.txt.
+   - note any JS errors and CSP violations in the summary.
+
+7) Accessibility quick checks (static)
+   - flag images missing alt, buttons/links without discernible name, duplicate IDs, and contrast issues if detectable via computed styles on major text nodes. Put findings in the page summary.
+
+8) Forms (inventory only)
+   - list forms (action, method, input names/types). Do not submit.
+
+9) Robots & sitemap (root page only)
+   - fetch /robots.txt and /sitemap.xml if same origin; store under /artifacts/root/.
+
+OUTPUTS TO RETURN IN CHAT
+- A single consolidated JSON report called site-report.json with this schema:
+  {
+    "scanned_at": "<ISO>",
+    "start_url": "<url>",
+    "pages": [
+      {
+        "url": "...",
+        "status": 200,
+        "title": "...",
+        "meta": { "description": "...", "canonical": "...", "robots": "...", "og": {...}, "twitter": {...} },
+        "headings": { "h1": ["..."], "h2": ["..."], "h3": ["..."] },
+        "metrics": { "load_ms": ..., "lcp_ms": ..., "cls": ..., "long_tasks": [ {"name":"...","ms":...}, ... ] },
+        "issues": {
+          "http_errors": [ ... ],
+          "oversized_assets": [ {"url":"...","type":"image|js|css","kb":...} ],
+          "a11y": { "missing_alt": [...], "unnamed_links_buttons": [...], "duplicate_ids": [...], "low_contrast_examples": [...] }
+        },
+        "artifacts": {
+          "desktop_screenshot": "artifacts/<slug>/desktop.png",
+          "mobile_screenshot": "artifacts/<slug>/mobile.png",
+          "dom": "artifacts/<slug>/dom.html",
+          "network_csv": "artifacts/<slug>/network.csv",
+          "trace": "artifacts/<slug>/trace.json",
+          "console": "artifacts/<slug>/console.txt"
+        },
+        "internal_links": [ "https://<same-origin>/..." ]
+      }
+    ],
+    "robots_txt": "artifacts/root/robots.txt",
+    "sitemap_xml": "artifacts/root/sitemap.xml"
+  }
+
+- Also return a short human summary:
+  - Pages scanned (#)
+  - Top performance concerns (up to 5 bullets)
+  - Top SEO/HTML issues (up to 5 bullets)
+  - Top accessibility issues (up to 5 bullets)
+  - Largest assets (top 5)
+
+EXECUTION HINTS (for the tool):
+- Use navigate_page / wait_for_network_idle before screenshots and DOM export.
+- Use take_screenshot for desktop and mobile (after set_viewport).
+- Use list_network_requests, list_console_messages.
+- Use performance_start_trace → reload → performance_stop_trace.
+- Use a small crawler loop: queue internal links discovered on each page until DEPTH=2.
+
+When done, provide the site-report.json and links to all saved artifacts, plus the human summary.

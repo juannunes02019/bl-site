@@ -1,0 +1,11 @@
+/* Invert-colors mode: invert UI but re-invert imagery */
+html.invert-colors {
+  filter: invert(1) hue-rotate(180deg);
+}
+html.invert-colors img,
+html.invert-colors video,
+html.invert-colors picture,
+html.invert-colors canvas,
+html.invert-colors svg {
+  filter: invert(1) hue-rotate(180deg);
+}

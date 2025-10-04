@@ -1,0 +1,32 @@
+﻿{
+  "url": "http://localhost:3000/",
+  "status": 200,
+  "page_title": "WHITEWEAVER Studio",
+  "timings": {
+    "ttfb_ms": 8.299999952316284,
+    "dcl_ms": 388.7000000476837,
+    "load_ms": 388.7000000476837,
+    "fp_ms": 317.5,
+    "fcp_ms": 909.1000000238419,
+    "lcp_ms": 2234.100000023842,
+    "cls": 0.000020848274230957032,
+    "longTasks": [
+      {
+        "name": "self",
+        "duration": 66,
+        "startTime": 389.39999997615814
+      },
+      {
+        "name": "self",
+        "duration": 65,
+        "startTime": 242.60000002384186
+      }
+    ],
+    "measured_load_ms": 2802
+  },
+  "artifacts": {
+    "screenshot": "artifacts/perf/screenshot.png",
+    "trace": "artifacts/perf/trace.json",
+    "network": "artifacts/perf/network.csv"
+  }
+}

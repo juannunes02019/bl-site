@@ -1,0 +1,53 @@
+
+import type { Project } from '../types';
+
+export const projects: Project[] = [
+  {
+    slug: 'oldtech',
+    title: 'Oldtech',
+    tag: 'Web App',
+    client: 'Legacy Systems Inc.',
+    expertise: ['UI/UX Design', 'Frontend Development', 'Automation'],
+    date: '2023',
+    coverImage: 'https://picsum.photos/seed/oldtech/800/600',
+    images: ['https://picsum.photos/seed/oldtech1/1200/800', 'https://picsum.photos/seed/oldtech2/1200/800'],
+    description: 'A complete overhaul of a legacy enterprise system, focusing on modernizing the user interface and automating critical workflows. We delivered a solution that reduced user error by 40%.',
+    mission: 'Our mission was to prove that even the most outdated systems can be transformed into intuitive, efficient tools. We aimed to enhance user satisfaction without disrupting core business logic.',
+  },
+  {
+    slug: 'creatify',
+    title: 'Creatify',
+    tag: 'Branding',
+    client: 'Creative Solutions',
+    expertise: ['Brand Strategy', 'Identity Design'],
+    date: '2023',
+    coverImage: 'https://picsum.photos/seed/creatify/800/600',
+    images: ['https://picsum.photos/seed/creatify1/1200/800', 'https://picsum.photos/seed/creatify2/1200/800'],
+    description: 'Developed a new brand identity for a startup in the creative space. The project included logo design, brand guidelines, and a full suite of marketing materials.',
+    mission: 'To create a brand that resonates with artists and creators, reflecting innovation, passion, and approachability. The goal was to establish a strong market presence from day one.',
+  },
+  {
+    slug: 'marquix',
+    title: 'Marquix',
+    tag: 'Marketing Site',
+    client: 'Marquix Global',
+    expertise: ['Web Design', 'Development', 'SEO'],
+    date: '2022',
+    coverImage: 'https://picsum.photos/seed/marquix/800/600',
+    images: ['https://picsum.photos/seed/marquix1/1200/800', 'https://picsum.photos/seed/marquix2/1200/800'],
+    description: 'Designed and built a high-performance marketing website to showcase Marquix\'s global services. The site features a clean design, fast load times, and is optimized for search engines.',
+    mission: 'To build a digital storefront that not only looks beautiful but also drives business growth through organic traffic and lead generation. Performance was a key metric for success.',
+  },
+  {
+    slug: 'strategix',
+    title: 'Strategix',
+    tag: 'Dashboard',
+    client: 'Data Insights Co.',
+    expertise: ['Data Visualization', 'UX Design', 'React'],
+    date: '2022',
+    coverImage: 'https://picsum.photos/seed/strategix/800/600',
+    images: ['https://picsum.photos/seed/strategix1/1200/800', 'https://picsum.photos/seed/strategix2/1200/800'],
+    description: 'An analytics dashboard that simplifies complex datasets. We focused on creating clear, actionable data visualizations to help business leaders make informed decisions quickly.',
+    mission: 'To empower users by transforming raw data into a compelling narrative. The dashboard was designed to be powerful yet intuitive, catering to both analysts and executives.',
+  },
+];
